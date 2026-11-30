@@ -143,23 +143,24 @@ frota — essas informações são bloqueadas também no servidor, não apenas e
     <p>A aba <b>Frota</b> lista os veículos com hodômetro, próxima revisão e <b>custo por km</b>. Etiquetas:
     <span class="tag t-ok">Em dia</span> <span class="tag t-par">Revisão em breve</span> (faltam menos de 2.000 km)
     <span class="tag t-no">Revisão vencida</span>.</p>
-    <h4>Cadastrar um veículo</h4>
-    <ol>
-      <li>Toque em <b>+ Cadastrar veículo</b>.</li>
-      <li>Preencha <b>Placa</b> (ex.: ABC1D23), <b>Modelo</b>, <b>Tipo</b>, <b>Ano</b>, <b>Hodômetro atual</b> e o <b>Intervalo de revisão</b> recomendado pelo fabricante (ex.: 20000 km).</li>
-      <li>Toque em <b>Salvar</b>.</li>
-    </ol>
+    <p>Toque em um veículo para ver o detalhe: hodômetro, próxima revisão, custo total, custo por km e o histórico de manutenções.</p>
   </div>
 </div>
 <div class="tela">
-  <div class="celular"><div class="ph"><b>Detalhe do veículo</b><code>img/07-veiculo.png</code></div><img src="img/07-veiculo.png" alt="" onerror="this.remove()"></div>
+  <div class="celular"><div class="ph"><b>Novo veículo</b><code>img/07-veiculo.png</code></div><img src="img/07-veiculo.png" alt="" onerror="this.remove()"></div>
   <div class="passos">
+    <h4>Cadastrar um veículo</h4>
+    <ol>
+      <li>Na aba Frota, toque em <b>+ Cadastrar veículo</b>.</li>
+      <li>Preencha <b>Placa</b> (ex.: ABC1D23), <b>Modelo</b>, <b>Tipo</b>, <b>Ano</b> e o <b>Hodômetro atual (km)</b>.</li>
+      <li>Informe o <b>Intervalo de revisão</b> recomendado pelo fabricante (ex.: 20000 km).</li>
+      <li>Deixe <b>Veículo ativo</b> ligado e toque em <b>Salvar</b>.</li>
+    </ol>
     <h4>Registrar uma manutenção</h4>
     <ol>
       <li>Toque no veículo e depois em <b>+ Registrar manutenção</b>.</li>
       <li>Escolha <b>Preventiva</b> (revisão programada) ou <b>Corretiva</b> (conserto).</li>
-      <li>Informe a descrição do serviço, a data, o km do hodômetro e o valor.</li>
-      <li>Toque em <b>Salvar manutenção</b>.</li>
+      <li>Informe a descrição do serviço, a data, o km do hodômetro e o valor, e toque em <b>Salvar manutenção</b>.</li>
     </ol>
     <p>O valor entra <b>automaticamente no Financeiro</b> (categoria Manutenção) e no custo por km do veículo. Uma preventiva
     reinicia a contagem da próxima revisão.</p>
@@ -213,10 +214,19 @@ frota — essas informações são bloqueadas também no servidor, não apenas e
     </ol>
   </div>
 </div>
-<h4>Dívidas e financiamentos</h4>
-<p>Em <b>Financeiro › Dívidas › + Nova dívida</b>, informe descrição, valor da parcela, quantidade, vencimento da 1ª parcela e o
-valor para quitação antecipada. O Kino cria <b>todas as parcelas</b> como contas a pagar mensais. A lista de dívidas mostra
-quantas parcelas já foram pagas, quanto falta e quanto se economiza quitando antecipadamente.</p>
+<div class="tela">
+  <div class="celular"><div class="ph"><b>Dívidas</b><code>img/16-dividas.png</code></div><img src="img/16-dividas.png" alt="" onerror="this.remove()"></div>
+  <div class="passos">
+    <h4>Dívidas e financiamentos</h4>
+    <ol>
+      <li>Em <b>Financeiro</b>, toque em <b>Dívidas</b> e depois em <b>+ Nova dívida (gera parcelas)</b>.</li>
+      <li>Informe descrição, valor da parcela, quantidade, vencimento da 1ª parcela e o valor para quitação antecipada.</li>
+      <li>Toque em <b>Salvar e gerar parcelas</b>: o Kino cria <b>todas as parcelas</b> como contas a pagar mensais.</li>
+    </ol>
+    <p>A lista mostra uma barra de progresso com as parcelas pagas, quanto falta pagar e o valor de quitação antecipada
+    (quanto se economiza quitando agora).</p>
+  </div>
+</div>
 
 <!-- ============================================ 8 -->
 <h2 class="quebra">8. Gestor: leitura do painel e dos gráficos</h2>
@@ -244,6 +254,13 @@ quantas parcelas já foram pagas, quanto falta e quanto se economiza quitando an
     Barra vermelha maior que a verde = mês com prejuízo.</p>
     <h4>Para onde vai o dinheiro</h4>
     <p>Cada categoria de despesa com seu valor e a porcentagem do total — mostra onde cortar custos (normalmente o combustível é a maior fatia).</p>
+    <h4>Caixa</h4>
+    <p>Saldo atual, viagens em andamento, quanto há <b>a receber</b> (fretes pendentes) e <b>a pagar</b> (inclui parcelas futuras).</p>
+  </div>
+</div>
+<div class="tela">
+  <div class="celular"><div class="ph"><b>Potes e veículos</b><code>img/15-potes-veiculos.png</code></div><img src="img/15-potes-veiculos.png" alt="" onerror="this.remove()"></div>
+  <div class="passos">
     <h4>Potes (divisão do lucro)</h4>
     <p>Sugestão de quanto do lucro reservar para cada finalidade: pró-labore, reinvestimento na frota, reserva de manutenção,
     impostos e emergência. A faixa colorida mostra a proporção de cada pote.</p>
@@ -272,9 +289,8 @@ quantas parcelas já foram pagas, quanto falta e quanto se economiza quitando an
 <!-- ============================================ 10 -->
 <h2 class="quebra">10. Solução de problemas comuns</h2>
 <h3>10.1 Sem sinal de internet (operação offline)</h3>
-<div class="tela">
-  <div class="celular"><div class="ph"><b>Faixa de modo offline</b><code>img/14-offline.png</code></div><img src="img/14-offline.png" alt="" onerror="this.remove()"></div>
-  <div class="passos">
+<div>
+  <div>
     <p>O Kino foi feito para a estrada. <b>Sem sinal, continue usando normalmente:</b></p>
     <ul>
       <li>Uma <b>faixa amarela</b> aparece no topo: “Sem conexão — exibindo dados salvos no aparelho em dd/MM HH:mm”.</li>

@@ -11,14 +11,16 @@ cada imagem passa a ocupar a moldura de celular correspondente no manual.
 | `04-viagem-encerrar.png` | Diálogo "Encerrar viagem" com o km final |
 | `05-despesa.png` | Formulário "Lançar despesa" |
 | `06-frota.png` | Aba Frota (gestor) |
-| `07-veiculo.png` | Detalhe do veículo com manutenções |
-| `08-nova-viagem.png` | Formulário "Nova viagem" (gestor) |
+| `07-veiculo.png` | Formulário "Novo veículo" |
+| `08-nova-viagem.png` | Aba Viagens do gestor com "+ Nova viagem" |
 | `09-financeiro.png` | Aba Financeiro |
 | `10-lancamento.png` | Formulário "Novo lançamento" |
 | `11-painel.png` | Painel — topo com lucro e KPIs |
-| `12-graficos.png` | Painel — gráfico mensal / potes |
+| `12-graficos.png` | Painel — gráfico mensal, caixa e categorias |
+| `15-potes-veiculos.png` | Painel — potes e desempenho por veículo |
+| `16-dividas.png` | Lista de dívidas |
 | `13-perfil.png` | Aba Perfil (sincronização) |
-| `14-offline.png` | Qualquer tela com a faixa amarela de modo offline (ligue o modo avião) |
+| `14-offline.png` | (opcional) faixa amarela de modo offline — se for adicionada, recolocar a moldura na seção 10 do manual |
 
 **Como capturar:** no celular, botões *Liga/Desliga + Volume −*. Ou, com o celular no USB:
 ```powershell
