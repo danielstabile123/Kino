@@ -1,0 +1,18 @@
+# Build
+bin/
+obj/
+.vs/
+*.user
+*.apk
+*.aab
+# Dados locais e segredos (NUNCA versionar)
+**/data/
+**/uploads/
+*.db
+*.db-wal
+*.db-shm
+.env
+secrets.json
+*.keystore
+*.jks
+entrega/

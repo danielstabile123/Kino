@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Kino: rodar API (localhost:5000)",
+      "type": "shell",
+      "command": "dotnet run --launch-profile http",
+      "options": { "cwd": "${workspaceFolder}/Kino.Api" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Kino: rodar API na rede (celular)",
+      "type": "shell",
+      "command": "dotnet run --launch-profile lan",
+      "options": { "cwd": "${workspaceFolder}/Kino.Api" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Kino: abrir app no Windows (usa localhost:5000)",
+      "type": "shell",
+      "command": "dotnet build -t:Run -f net10.0-windows10.0.19041.0",
+      "options": { "cwd": "${workspaceFolder}/Kino.app" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Kino: testes",
+      "type": "shell",
+      "command": "dotnet test Kino.Tests",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

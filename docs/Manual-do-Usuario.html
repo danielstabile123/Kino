@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Kino — Manual do Usuário</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+  /* Se a captura (docs/img/*.png) existir, ela cobre a moldura; se não, aparece a indicação do que capturar */
+  .celular img { z-index: 2; }
+</style>
+</head>
+<body>
+
+<section class="capa">
+  <div>
+    <div class="logo">K</div>
+    <h1>kino</h1>
+    <div class="sub">Gestão Financeira e Logística</div>
+    <div class="doc">Manual do Usuário<br><span style="font-size:13pt;font-weight:400">Guia para gestores e motoristas · versão 1.0</span></div>
+  </div>
+  <div class="meta">
+    Este manual explica como acessar o aplicativo, usar cada módulo, ler os gráficos
+    e resolver problemas comuns, como falta de sinal de internet.<br>
+    <b>Equipe:</b> Daniel Stabile · Gustavo Miranda · Carlos Miller · Gabriel Braga<br>
+    <b>Suporte:</b> ✎ e-mail/telefone da equipe
+  </div>
+</section>
+
+<h2>Sumário</h2>
+<div class="sumario">
+<ol>
+  <li>Introdução e primeiros passos</li>
+  <li>Login e perfis de acesso</li>
+  <li>Motorista: abrir e fechar viagem</li>
+  <li>Motorista: lançar despesas da viagem</li>
+  <li>Gestor: cadastro de frota e manutenção</li>
+  <li>Gestor: cadastrar viagens</li>
+  <li>Gestor: lançamentos financeiros e dívidas</li>
+  <li>Gestor: leitura do painel e dos gráficos</li>
+  <li>Perfil e sincronização</li>
+  <li>Solução de problemas comuns</li>
+</ol>
+</div>
+
+<!-- ============================================ 1 -->
+<h2>1. Introdução e primeiros passos</h2>
+<p>O <b>Kino</b> reúne em um só aplicativo o <b>caixa</b> da transportadora (o que entrou, o que saiu e o que vai vencer),
+a <b>operação</b> (viagens, quilometragem e manutenção dos veículos) e <b>indicadores</b> como lucro e custo por quilômetro.</p>
+<div class="grid2">
+  <div class="card"><h4>👔 Gestor (Admin)</h4>Acompanha o painel de resultados, o financeiro, a frota e cadastra as viagens.<br>Abas: <b>Painel · Viagens · Financeiro · Frota · Perfil</b>.</div>
+  <div class="card"><h4>🚚 Motorista</h4>Abre e fecha as viagens informando o hodômetro e lança as despesas da estrada — mesmo sem internet.<br>Abas: <b>Início · Viagens · Perfil</b>.</div>
+</div>
+
+<h3>1.1 Instalar o aplicativo (Android)</h3>
+<ol>
+  <li>Receba o arquivo <b>Kino-1.0.0.apk</b> enviado pela empresa (WhatsApp, e-mail ou Google Drive).</li>
+  <li>Toque no arquivo. Se o Android pedir, permita <b>“Instalar apps desconhecidos”</b> para o app usado para abrir o arquivo.</li>
+  <li>Toque em <b>Instalar</b>. Se aparecer o aviso do Play Protect, toque em <b>Mais detalhes › Instalar assim mesmo</b>.</li>
+  <li>O ícone azul com a letra <b>K</b> aparece na tela de aplicativos.</li>
+</ol>
+<div class="info">Requisitos: Android 5.0 ou superior e internet no <b>primeiro</b> acesso. Depois do primeiro login, o app funciona também sem sinal.</div>
+
+<!-- ============================================ 2 -->
+<h2 class="quebra">2. Login e perfis de acesso</h2>
+<div class="tela">
+  <div class="celular"><div class="ph"><b>Tela de login</b>salvar a captura como<br><code>img/01-login.png</code></div><img src="img/01-login.png" alt="" onerror="this.remove()"></div>
+  <div class="passos">
+    <ol>
+      <li>Abra o Kino. Na primeira vez aparece a tela de login.</li>
+      <li><span class="num">1</span> Digite seu <b>e-mail</b> e <span class="num">2</span> sua <b>senha</b> (fornecidos pelo gestor).</li>
+      <li><span class="num">3</span> Toque em <b>Entrar</b>.</li>
+      <li>Se o gestor pedir, toque em <b>⚙ Configurar servidor</b>, digite o endereço informado (ex.: <code>http://192.168.0.10:5000</code>) e toque em <b>Testar conexão</b>. Deve aparecer “Conexão OK ✔”.</li>
+    </ol>
+    <p>Depois do login, o app <b>lembra de você</b>: ao reabrir, entra direto, mesmo sem internet. A sessão vale por 8 horas;
+    depois disso o app pede login novamente.</p>
+    <div class="card"><b>Contas de demonstração</b><br>Gestor: <code>admin@kino.com</code> / <code>admin123</code><br>Motorista: <code>motorista@kino.com</code> / <code>motorista123</code></div>
+  </div>
+</div>
+<p>O menu inferior muda conforme o perfil. O motorista <b>não vê</b> valores de frete, dados do cliente, o financeiro nem a
+frota — essas informações são bloqueadas também no servidor, não apenas escondidas na tela.</p>
+
+<!-- ============================================ 3 -->
+<h2 class="quebra">3. Motorista: abrir e fechar viagem (apontamento de km)</h2>
+<div class="tela">
+  <div class="celular"><div class="ph"><b>Início do motorista</b><code>img/02-motorista-inicio.png</code></div><img src="img/02-motorista-inicio.png" alt="" onerror="this.remove()"></div>
+  <div class="passos">
+    <h4>Tela Início</h4>
+    <p>Mostra os <b>km rodados no mês</b>, as <b>viagens concluídas</b>, a <b>viagem atual</b> (em andamento) e as <b>próximas viagens</b>
+    agendadas pelo gestor. Toque em qualquer viagem para abrir o detalhe.</p>
+    <p>Cores das etiquetas: <span class="tag t-par">Agendada</span> · <span class="tag" style="background:#dbeafe;color:#1e40af">Em andamento</span> · <span class="tag t-ok">Concluída</span> · <span class="tag t-no">Cancelada</span></p>
+  </div>
+</div>
+<div class="tela">
+  <div class="celular"><div class="ph"><b>Detalhe da viagem agendada</b><code>img/03-viagem-iniciar.png</code></div><img src="img/03-viagem-iniciar.png" alt="" onerror="this.remove()"></div>
+  <div class="passos">
+    <h4>Abrir (iniciar) a viagem</h4>
+    <ol>
+      <li>Antes de sair, abra a viagem agendada (aba <b>Viagens</b> ou <b>Início</b>).</li>
+      <li>Toque em <b>▶ Iniciar viagem (informar km inicial)</b>.</li>
+      <li>Digite a quilometragem que aparece no <b>hodômetro</b> do painel do caminhão (só números, ex.: <code>85004</code>) e toque em <b>Confirmar</b>.</li>
+      <li>A viagem passa para <b>Em andamento</b>.</li>
+    </ol>
+    <div class="nota">O km inicial não pode ser menor que o último km registrado do veículo. Se aparecer essa mensagem, confira o número digitado.</div>
+  </div>
+</div>
+<div class="tela">
+  <div class="celular"><div class="ph"><b>Encerrar viagem (km final)</b><code>img/04-viagem-encerrar.png</code></div><img src="img/04-viagem-encerrar.png" alt="" onerror="this.remove()"></div>
+  <div class="passos">
+    <h4>Fechar (encerrar) a viagem</h4>
+    <ol>
+      <li>Ao chegar ao destino, abra a viagem em andamento.</li>
+      <li>Toque em <b>■ Encerrar viagem (informar km final)</b>.</li>
+      <li>Digite o km atual do hodômetro e toque em <b>Confirmar</b>.</li>
+      <li>O app mostra quantos km foram rodados — confira e toque em <b>Encerrar</b>.</li>
+    </ol>
+    <p>A viagem fica <b>Concluída</b>, os km rodados aparecem no cartão e o hodômetro do veículo é atualizado automaticamente.</p>
+  </div>
+</div>
+
+<!-- ============================================ 4 -->
+<h2 class="quebra">4. Motorista: lançar despesas da viagem</h2>
+<div class="tela">
+  <div class="celular"><div class="ph"><b>Nova despesa</b><code>img/05-despesa.png</code></div><img src="img/05-despesa.png" alt="" onerror="this.remove()"></div>
+  <div class="passos">
+    <ol>
+      <li>Na viagem, toque em <b>+ Lançar despesa (combustível, pedágio…)</b>.</li>
+      <li>Escolha a <b>Categoria</b> (Combustível, Pedágio, Alimentação/Estadia, Manutenção…).</li>
+      <li>Digite o <b>Valor</b> com vírgula (ex.: <code>350,90</code>).</li>
+      <li>Escolha a <b>Forma de pagamento</b> e confira a <b>Data</b>.</li>
+      <li>Opcional: uma <b>Descrição</b> (ex.: “Posto Graal km 450”).</li>
+      <li>Toque em <b>Salvar despesa</b>.</li>
+    </ol>
+    <p>Sem internet, a mensagem será <b>“Salvo no aparelho”</b>: a despesa será enviada sozinha quando o sinal voltar (veja a seção 10).</p>
+  </div>
+</div>
+
+<!-- ============================================ 5 -->
+<h2 class="quebra">5. Gestor: cadastro de frota e manutenção</h2>
+<div class="tela">
+  <div class="celular"><div class="ph"><b>Aba Frota</b><code>img/06-frota.png</code></div><img src="img/06-frota.png" alt="" onerror="this.remove()"></div>
+  <div class="passos">
+    <h4>Ver a frota</h4>
+    <p>A aba <b>Frota</b> lista os veículos com hodômetro, próxima revisão e <b>custo por km</b>. Etiquetas:
+    <span class="tag t-ok">Em dia</span> <span class="tag t-par">Revisão em breve</span> (faltam menos de 2.000 km)
+    <span class="tag t-no">Revisão vencida</span>.</p>
+    <h4>Cadastrar um veículo</h4>
+    <ol>
+      <li>Toque em <b>+ Cadastrar veículo</b>.</li>
+      <li>Preencha <b>Placa</b> (ex.: ABC1D23), <b>Modelo</b>, <b>Tipo</b>, <b>Ano</b>, <b>Hodômetro atual</b> e o <b>Intervalo de revisão</b> recomendado pelo fabricante (ex.: 20000 km).</li>
+      <li>Toque em <b>Salvar</b>.</li>
+    </ol>
+  </div>
+</div>
+<div class="tela">
+  <div class="celular"><div class="ph"><b>Detalhe do veículo</b><code>img/07-veiculo.png</code></div><img src="img/07-veiculo.png" alt="" onerror="this.remove()"></div>
+  <div class="passos">
+    <h4>Registrar uma manutenção</h4>
+    <ol>
+      <li>Toque no veículo e depois em <b>+ Registrar manutenção</b>.</li>
+      <li>Escolha <b>Preventiva</b> (revisão programada) ou <b>Corretiva</b> (conserto).</li>
+      <li>Informe a descrição do serviço, a data, o km do hodômetro e o valor.</li>
+      <li>Toque em <b>Salvar manutenção</b>.</li>
+    </ol>
+    <p>O valor entra <b>automaticamente no Financeiro</b> (categoria Manutenção) e no custo por km do veículo. Uma preventiva
+    reinicia a contagem da próxima revisão.</p>
+  </div>
+</div>
+
+<!-- ============================================ 6 -->
+<h2 class="quebra">6. Gestor: cadastrar viagens</h2>
+<div class="tela">
+  <div class="celular"><div class="ph"><b>Nova viagem</b><code>img/08-nova-viagem.png</code></div><img src="img/08-nova-viagem.png" alt="" onerror="this.remove()"></div>
+  <div class="passos">
+    <ol>
+      <li>Na aba <b>Viagens</b>, toque em <b>+ Nova viagem</b>.</li>
+      <li>Escolha o <b>Veículo</b> e o <b>Motorista</b>.</li>
+      <li>Informe <b>origem</b> e <b>destino</b> (cidade e UF), data de saída e previsão de chegada.</li>
+      <li>Preencha cliente, telefone, local de entrega e o <b>valor do frete</b>.</li>
+      <li>Toque em <b>Salvar viagem</b>. Ela aparece na hora para o motorista.</li>
+    </ol>
+    <p>O valor do frete vira automaticamente um lançamento <b>a receber</b> no Financeiro. Quando o cliente pagar, abra a
+    viagem e toque em <b>Registrar recebimento do frete</b>.</p>
+    <p>No detalhe de uma viagem concluída, o gestor vê o <b>resultado da viagem</b> (frete − despesas) e o resultado por km.</p>
+  </div>
+</div>
+
+<!-- ============================================ 7 -->
+<h2 class="quebra">7. Gestor: lançamentos financeiros e dívidas</h2>
+<div class="tela">
+  <div class="celular"><div class="ph"><b>Aba Financeiro</b><code>img/09-financeiro.png</code></div><img src="img/09-financeiro.png" alt="" onerror="this.remove()"></div>
+  <div class="passos">
+    <h4>Entendendo a tela</h4>
+    <ul>
+      <li><b>Saldo atual</b>: tudo o que já foi recebido menos tudo o que já foi pago.</li>
+      <li>Filtros: <b>A pagar / a receber</b>, <b>Pagos</b> ou <b>Todos</b>; e <b>entradas</b>, <b>saídas</b> ou ambas.</li>
+      <li>Valores em <span style="color:#0E9F6E;font-weight:700">verde (+)</span> são entradas e em <span style="color:#E02424;font-weight:700">vermelho (−)</span> são saídas. A etiqueta <span class="tag t-no">Vencido</span> indica conta pendente com data passada.</li>
+    </ul>
+    <h4>Dar baixa (pagar/receber)</h4>
+    <p>Toque em um lançamento pendente e confirme: ele é marcado como pago com a data de hoje.</p>
+  </div>
+</div>
+<div class="tela">
+  <div class="celular"><div class="ph"><b>Novo lançamento</b><code>img/10-lancamento.png</code></div><img src="img/10-lancamento.png" alt="" onerror="this.remove()"></div>
+  <div class="passos">
+    <h4>Cadastrar uma despesa ou receita</h4>
+    <ol>
+      <li>Toque em <b>+ Lançamento</b>.</li>
+      <li>Escolha o <b>Tipo</b>: Saída (despesa) ou Entrada (receita).</li>
+      <li>Preencha <b>Descrição</b>, <b>Valor</b>, <b>Categoria</b>, <b>Forma de pagamento</b> e <b>Data</b>.</li>
+      <li>Deixe <b>“Já foi pago/recebido”</b> ligado se o dinheiro já saiu/entrou; desligue para contas a vencer.</li>
+      <li>Opcional: escolha o <b>Veículo</b> para que a despesa entre no custo por km dele.</li>
+      <li>Toque em <b>Salvar</b>.</li>
+    </ol>
+  </div>
+</div>
+<h4>Dívidas e financiamentos</h4>
+<p>Em <b>Financeiro › Dívidas › + Nova dívida</b>, informe descrição, valor da parcela, quantidade, vencimento da 1ª parcela e o
+valor para quitação antecipada. O Kino cria <b>todas as parcelas</b> como contas a pagar mensais. A lista de dívidas mostra
+quantas parcelas já foram pagas, quanto falta e quanto se economiza quitando antecipadamente.</p>
+
+<!-- ============================================ 8 -->
+<h2 class="quebra">8. Gestor: leitura do painel e dos gráficos</h2>
+<div class="tela">
+  <div class="celular"><div class="ph"><b>Painel — topo (KPIs)</b><code>img/11-painel.png</code></div><img src="img/11-painel.png" alt="" onerror="this.remove()"></div>
+  <div class="passos">
+    <p>Escolha o período no seletor do topo: <b>Este mês</b>, <b>Últimos 3 meses</b> ou <b>Últimos 6 meses</b>. Os valores
+    consideram o que foi <b>efetivamente pago ou recebido</b> no período.</p>
+    <table>
+      <tr><th>Indicador</th><th>Como ler</th></tr>
+      <tr><td><b>Lucro do período</b></td><td>Receitas − despesas. Verde = lucro; vermelho = prejuízo. A <b>margem</b> diz quanto de cada R$ 100 faturados sobrou.</td></tr>
+      <tr><td><b>Km rodados</b></td><td>Soma dos km das viagens concluídas no período.</td></tr>
+      <tr><td><b>Custo por km</b></td><td>Despesas ÷ km rodados. Quanto custa, em média, cada km da operação (inclui salários e parcelas).</td></tr>
+      <tr><td><b>Receita por km</b></td><td>Fretes ÷ km. Deve ser <b>maior</b> que o custo por km.</td></tr>
+      <tr><td><b>Lucro por km</b></td><td>Diferença entre os dois. Se ficar negativo, os fretes não cobrem a operação.</td></tr>
+    </table>
+  </div>
+</div>
+<div class="tela">
+  <div class="celular"><div class="ph"><b>Painel — gráficos e potes</b><code>img/12-graficos.png</code></div><img src="img/12-graficos.png" alt="" onerror="this.remove()"></div>
+  <div class="passos">
+    <h4>Evolução mensal</h4>
+    <p>Para cada mês: barra <span style="color:#0E9F6E;font-weight:700">verde</span> = receitas, barra <span style="color:#E02424;font-weight:700">vermelha</span> = despesas,
+    linha <span style="color:#1A5FD9;font-weight:700">azul</span> = lucro. <b>Toque em um mês</b> para ver os valores exatos abaixo do gráfico.
+    Barra vermelha maior que a verde = mês com prejuízo.</p>
+    <h4>Para onde vai o dinheiro</h4>
+    <p>Cada categoria de despesa com seu valor e a porcentagem do total — mostra onde cortar custos (normalmente o combustível é a maior fatia).</p>
+    <h4>Potes (divisão do lucro)</h4>
+    <p>Sugestão de quanto do lucro reservar para cada finalidade: pró-labore, reinvestimento na frota, reserva de manutenção,
+    impostos e emergência. A faixa colorida mostra a proporção de cada pote.</p>
+    <h4>Desempenho por veículo</h4>
+    <p>Km, receitas, despesas, lucro e custo por km de cada caminhão — ajuda a identificar o veículo menos rentável.</p>
+  </div>
+</div>
+
+<!-- ============================================ 9 -->
+<h2 class="quebra">9. Perfil e sincronização</h2>
+<div class="tela">
+  <div class="celular"><div class="ph"><b>Aba Perfil</b><code>img/13-perfil.png</code></div><img src="img/13-perfil.png" alt="" onerror="this.remove()"></div>
+  <div class="passos">
+    <ul>
+      <li>Mostra seu nome, e-mail e perfil de acesso.</li>
+      <li><b>Conexão e sincronização:</b> indica se o app está <span style="color:#0E9F6E;font-weight:700">● Conectado</span> ou
+      <span style="color:#D97706;font-weight:700">● Sem conexão</span>, o endereço do servidor e quantas operações aguardam envio.</li>
+      <li><b>Sincronizar agora</b> força o envio das operações pendentes.</li>
+      <li>Operações recusadas pelo servidor aparecem em vermelho com o motivo e o botão <b>Descartar</b>.</li>
+      <li><b>Sair</b> encerra a sessão (as operações pendentes continuam salvas no aparelho).</li>
+    </ul>
+    <p>Em qualquer lista, <b>arraste a tela para baixo</b> para atualizar os dados.</p>
+  </div>
+</div>
+
+<!-- ============================================ 10 -->
+<h2 class="quebra">10. Solução de problemas comuns</h2>
+<h3>10.1 Sem sinal de internet (operação offline)</h3>
+<div class="tela">
+  <div class="celular"><div class="ph"><b>Faixa de modo offline</b><code>img/14-offline.png</code></div><img src="img/14-offline.png" alt="" onerror="this.remove()"></div>
+  <div class="passos">
+    <p>O Kino foi feito para a estrada. <b>Sem sinal, continue usando normalmente:</b></p>
+    <ul>
+      <li>Uma <b>faixa amarela</b> aparece no topo: “Sem conexão — exibindo dados salvos no aparelho em dd/MM HH:mm”.</li>
+      <li>Você pode <b>iniciar e encerrar viagens</b>, <b>lançar despesas</b>, criar lançamentos e dar baixa. A mensagem será
+      “Salvo no aparelho” e o cartão mostra <b>⏳ aguardando sincronização</b>.</li>
+      <li>Quando o sinal voltar, o app <b>envia tudo sozinho, na ordem certa</b> (ao reconectar, ao reabrir o app ou a cada 30 segundos).
+      Nada é duplicado, mesmo que o envio seja repetido.</li>
+      <li>Para conferir, vá em <b>Perfil</b>: “Operações aguardando envio: 0” significa que está tudo sincronizado.</li>
+    </ul>
+    <div class="nota"><b>Não desinstale o app nem limpe os dados dele</b> enquanto houver operações aguardando envio — elas ficam guardadas no celular até serem enviadas.</div>
+  </div>
+</div>
+<p>O que <b>precisa de internet</b>: o primeiro login, cadastro de viagens, veículos, manutenções e dívidas (feitos pelo gestor, normalmente no escritório).</p>
+
+<h3>10.2 Outros problemas</h3>
+<table>
+  <tr><th style="width:32%">Mensagem / situação</th><th>O que fazer</th></tr>
+  <tr><td>“Acesso negado para o seu perfil.”</td><td>A função é exclusiva do gestor. O motorista não acessa financeiro, frota nem valores de frete. Se você precisa desse acesso, fale com o gestor.</td></tr>
+  <tr><td>“Viagem não atribuída a você.”</td><td>A viagem pertence a outro motorista. Peça ao gestor para corrigir a atribuição.</td></tr>
+  <tr><td>“Sua sessão expirou. Entre novamente.”</td><td>Por segurança, o acesso vale 8 horas. Faça login de novo (precisa de internet). Operações pendentes não se perdem.</td></tr>
+  <tr><td>“E-mail ou senha inválidos.”</td><td>Confira o e-mail (sem espaços) e a senha (diferencia maiúsculas). Se esqueceu, peça ao gestor.</td></tr>
+  <tr><td>“Sem conexão com o servidor” no login</td><td>Verifique a internet; em <b>⚙ Configurar servidor</b>, confira o endereço com o gestor e toque em <b>Testar conexão</b>. O primeiro login sempre exige conexão.</td></tr>
+  <tr><td>“Km inicial menor que o hodômetro registrado…”</td><td>Confira o número no painel do caminhão. Se o hodômetro do cadastro estiver errado, o gestor corrige em <b>Frota › veículo › Editar</b>.</td></tr>
+  <tr><td>“Km final deve ser maior ou igual ao km inicial.”</td><td>Digite o km que aparece no hodômetro na chegada (número maior que o da saída).</td></tr>
+  <tr><td>Operação em vermelho no Perfil (“Recusado pelo servidor”)</td><td>Leia o motivo, toque em <b>Descartar</b> e refaça a operação com os dados corretos.</td></tr>
+  <tr><td>“Valor inválido”</td><td>Use vírgula para centavos (ex.: <code>1250,50</code>) e valores maiores que zero.</td></tr>
+  <tr><td>Dados desatualizados</td><td>Arraste a tela para baixo para atualizar ou use <b>Perfil › Sincronizar agora</b>.</td></tr>
+</table>
+
+<div class="rodape">Kino — Manual do Usuário · versão 1.0 · 30/11/2026</div>
+</body>
+</html>

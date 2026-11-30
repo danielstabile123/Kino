@@ -1,0 +1,23 @@
+@host = http://localhost:5000
+
+### Login (Admin)
+# @name login
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@kino.com", "senha": "admin123" }
+
+###
+@token = {{login.response.body.token}}
+
+### Dashboard do mês
+GET {{host}}/dashboard
+Authorization: Bearer {{token}}
+
+### Frota
+GET {{host}}/veiculos
+Authorization: Bearer {{token}}
+
+### Viagens
+GET {{host}}/trips
+Authorization: Bearer {{token}}

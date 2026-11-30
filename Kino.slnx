@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Kino.Api/Kino.Api.csproj" />
+  <Project Path="Kino.app/Kino.app.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="Kino.Tests/Kino.Tests.csproj" />
+</Solution>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Kino — Relatório Executivo e Defesa do Projeto</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<section class="capa">
+  <div>
+    <div class="logo">K</div>
+    <h1>kino</h1>
+    <div class="sub">Gestão Financeira e Logística para transportadoras</div>
+    <div class="doc">Relatório Executivo e Defesa do Projeto<br><span style="font-size:13pt;font-weight:400">Entrega final da disciplina</span></div>
+  </div>
+  <div class="meta">
+    <b>Equipe:</b> Daniel Stabile · Gustavo Miranda · Carlos Miller · Gabriel Braga<br>
+    <b>Professor:</b> Pedro Palmuti<br>
+    <b>Repositório:</b> https://github.com/danielstabile123/Kino<br>
+    <b>Vídeo tutorial:</b> ✎ link do YouTube/Drive/Loom<br>
+    <b>Data de entrega:</b> 30/11/2026 · versão do app 1.0.0
+  </div>
+</section>
+
+<div class="nota"><b>Como revisar este documento:</b> os trechos marcados com <span class="edit">✎</span> dependem de informações
+que só a equipe tem (datas reais das sprints, links). Todo o restante descreve o código entregue no repositório
+e foi verificado: build do app Android, APK de release e 16 testes automatizados da API aprovados.</div>
+
+<h2>Sumário</h2>
+<div class="sumario">
+<ol>
+  <li>Visão geral e cobertura de requisitos</li>
+  <li>Decisões arquiteturais e de infraestrutura</li>
+  <li>Análise do cronograma (planejado × executado)</li>
+  <li>Dificuldades e lições aprendidas</li>
+  <li>Detalhamento das funcionalidades</li>
+  <li>Qualidade, testes e entregáveis</li>
+</ol>
+</div>
+
+<!-- ===================================================== 1 -->
+<h2>1. Visão geral e cobertura de requisitos</h2>
+<p>O <b>Kino</b> é um aplicativo Android para pequenas transportadoras e caminhoneiros autônomos que hoje controlam
+fretes, combustível, manutenção e parcelas do caminhão em cadernos ou planilhas. A proposta é reunir em um único app:
+<b>o caixa da empresa</b> (o que entrou, o que saiu e o que vai vencer), <b>a operação da frota</b> (viagens, quilometragem e
+manutenção) e <b>indicadores de decisão</b> (lucro, custo por km, desempenho de cada veículo).</p>
+<p>Há dois perfis de usuário: o <b>gestor (Admin)</b>, que acompanha finanças e frota, e o <b>motorista</b>, que usa o app
+na estrada para abrir e fechar viagens informando o hodômetro e lançar despesas — inclusive <b>sem sinal de internet</b>.</p>
+
+<div class="kpis">
+  <div class="kpi"><b>8</b><span>módulos entregues</span></div>
+  <div class="kpi"><b>40+</b><span>endpoints REST</span></div>
+  <div class="kpi"><b>16/16</b><span>testes automatizados aprovados</span></div>
+  <div class="kpi"><b>R$ 0,00</b><span>custo de infraestrutura</span></div>
+</div>
+
+<h3>1.1 Matriz de rastreabilidade de requisitos</h3>
+<table>
+  <tr><th style="width:16%">Requisito</th><th style="width:44%">Como foi atendido no produto</th><th style="width:28%">Onde (código)</th><th>Status</th></tr>
+  <tr><td><b>Controle de caixa</b></td><td>Lançamentos de entrada/saída com categoria, forma de pagamento, vencimento e status (pendente/pago); baixa com data; filtros; saldo atual; projeção mensal; comprovante em imagem. Valores em centavos e regras também como <i>CHECK</i> no banco.</td><td><code>MovimentacoesEndpoints</code>, <code>SaldoEndpoints</code>, <code>FinanceiroPages.cs</code></td><td><span class="tag t-ok">Atendido</span></td></tr>
+  <tr><td><b>Dívidas</b></td><td>Cadastro de dívida/financiamento gera N parcelas mensais em <b>uma transação</b> (rollback total se uma falhar); progresso de parcelas pagas e economia na quitação antecipada.</td><td><code>DividasEndpoints</code>, <code>DividasPage</code></td><td><span class="tag t-ok">Atendido</span></td></tr>
+  <tr><td><b>Frotas</b></td><td>Cadastro de veículos (placa Mercosul, modelo, ano, hodômetro, intervalo de revisão); manutenção preventiva/corretiva vira despesa e atualiza o hodômetro; alerta de revisão; custo/km por veículo.</td><td><code>FrotaEndpoints</code>, <code>FrotaPages.cs</code></td><td><span class="tag t-ok">Atendido</span></td></tr>
+  <tr><td><b>Viagens e hodômetro</b></td><td>Gestor cria a viagem (o frete vira "a receber"); motorista abre com km inicial (≥ hodômetro do veículo) e fecha com km final (≥ inicial); km rodados calculados; despesas da viagem.</td><td><code>ViagensEndpoints</code>, <code>ViagensPages.cs</code></td><td><span class="tag t-ok">Atendido</span></td></tr>
+  <tr><td><b>Resiliência offline</b></td><td>Cache local de todas as consultas; fila persistente (Outbox) para abrir/fechar viagem, despesas, lançamentos e baixas; envio automático ao reconectar; <code>clientRef</code> e endpoints idempotentes evitam duplicidade.</td><td><code>SyncService</code>, <code>LocalStore</code>, <code>ApiClient</code></td><td><span class="tag t-ok">Atendido</span></td></tr>
+  <tr><td><b>Dashboards</b></td><td>Lucro e margem; receitas × despesas × lucro por mês (gráfico interativo); custo, receita e lucro por km; despesas por categoria; desempenho por veículo; a receber/a pagar.</td><td><code>DashboardEndpoints</code>, <code>DashboardPage</code>, <code>Graficos.cs</code></td><td><span class="tag t-ok">Atendido</span></td></tr>
+  <tr><td><b>Potes / estatísticas</b></td><td>Lucro do período dividido em potes configuráveis (pró-labore 35%, reinvestimento 20%, reserva de manutenção 15%, impostos 12%, emergência 10%, livre 8%).</td><td><code>/potes</code>, <code>DashboardPage</code></td><td><span class="tag t-par">Parcial</span><br><small>edição dos % só via API</small></td></tr>
+  <tr><td><b>Controle de acesso</b></td><td>Login com JWT; senhas BCrypt; RBAC no backend (403) e na interface (menu por perfil); motorista não recebe valores de frete nem dados do cliente.</td><td><code>AuthEndpoints</code>, <code>AppShell</code>, testes de RBAC</td><td><span class="tag t-ok">Atendido</span></td></tr>
+  <tr><td><b>OAuth2 / login social</b></td><td>Não implementado: optou-se por e-mail + senha com JWT próprio (ver seção 4).</td><td>—</td><td><span class="tag t-no">Fora do escopo</span></td></tr>
+</table>
+
+<!-- ===================================================== 2 -->
+<h2 class="quebra">2. Decisões arquiteturais e de infraestrutura</h2>
+
+<figure>
+<svg viewBox="0 0 720 270" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="12">
+  <rect x="10" y="10" width="330" height="250" rx="14" fill="#eff6ff" stroke="#1A5FD9" stroke-width="2"/>
+  <text x="26" y="34" font-weight="700" fill="#1A5FD9" font-size="14">App Android (.NET MAUI)</text>
+  <rect x="26" y="48" width="298" height="54" rx="8" fill="#fff" stroke="#93c5fd"/>
+  <text x="38" y="68" font-weight="600">UI — Pages (C# Markup)</text>
+  <text x="38" y="86" fill="#475569" font-size="11">Shell + TabBar por perfil · KinoPage (offline, refresh)</text>
+  <rect x="26" y="112" width="298" height="84" rx="8" fill="#fff" stroke="#93c5fd"/>
+  <text x="38" y="132" font-weight="600">Serviços</text>
+  <text x="38" y="150" fill="#475569" font-size="11">ApiClient — HTTP, JWT, cache de leitura</text>
+  <text x="38" y="166" fill="#475569" font-size="11">SyncService — fila Outbox, FIFO, retry</text>
+  <text x="38" y="182" fill="#475569" font-size="11">LocalStore — JSON no AppDataDirectory</text>
+  <rect x="26" y="206" width="298" height="40" rx="8" fill="#fff7ed" stroke="#f59e0b"/>
+  <text x="38" y="231" fill="#92400e" font-size="11">cache/*.json  ·  outbox.json  ·  SecureStorage (token)</text>
+
+  <rect x="380" y="10" width="330" height="250" rx="14" fill="#ecfdf5" stroke="#0E9F6E" stroke-width="2"/>
+  <text x="396" y="34" font-weight="700" fill="#0E9F6E" font-size="14">API REST (ASP.NET Core 10)</text>
+  <rect x="396" y="48" width="298" height="54" rx="8" fill="#fff" stroke="#6ee7b7"/>
+  <text x="408" y="68" font-weight="600">Endpoints por módulo (Minimal API)</text>
+  <text x="408" y="86" fill="#475569" font-size="11">Auth · Caixa · Dívidas · Viagens · Frota · Dashboard</text>
+  <rect x="396" y="112" width="298" height="54" rx="8" fill="#fff" stroke="#6ee7b7"/>
+  <text x="408" y="132" font-weight="600">Regras e segurança</text>
+  <text x="408" y="150" fill="#475569" font-size="11">validação · JWT + RBAC · transações · idempotência</text>
+  <rect x="396" y="176" width="298" height="70" rx="8" fill="#fff" stroke="#6ee7b7"/>
+  <text x="408" y="196" font-weight="600">EF Core → SQLite</text>
+  <text x="408" y="214" fill="#475569" font-size="11">data/kino.db · CHECK constraints · índices</text>
+  <text x="408" y="230" fill="#475569" font-size="11">uploads/ (comprovantes)</text>
+
+  <line x1="340" y1="120" x2="380" y2="120" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="380" y1="150" x2="340" y2="150" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <text x="344" y="112" font-size="10" fill="#334155">JSON</text>
+  <text x="346" y="166" font-size="10" fill="#334155">JWT</text>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#334155"/></marker></defs>
+</svg>
+<figcaption>Figura 1 — Visão geral da arquitetura do Kino.</figcaption>
+</figure>
+
+<h3>2.1 Arquitetura do aplicativo</h3>
+<p>O app segue uma <b>arquitetura em camadas</b> — <i>UI → Serviços → API</i> — com as telas escritas em <b>C# Markup</b> (sem XAML):</p>
+<ul>
+  <li><b>Camada de apresentação (Pages):</b> cada tela herda de <code>KinoPage</code>, que centraliza carregamento,
+  "puxar para atualizar", tratamento de erro e a faixa de modo offline. Componentes visuais reutilizáveis ficam em
+  <code>UI/Ui.cs</code> (cartões, KPIs, chips de status) e os gráficos em <code>UI/Graficos.cs</code>.</li>
+  <li><b>Camada de serviços:</b> <code>ApiClient</code> (gateway único para a API: sessão, JWT, tratamento de erros e cache),
+  <code>SyncService</code> (fila offline) e <code>LocalStore</code> (persistência em arquivos).</li>
+  <li><b>Modelos (DTOs):</b> classes que espelham o JSON da API (<code>Models/Dtos.cs</code>).</li>
+</ul>
+<p><b>Por que não MVVM completo?</b> A equipe avaliou MVVM (ViewModels + <i>data binding</i> + CommunityToolkit.Mvvm).
+Com o prazo e uma equipe pequena, preferimos uma camada de serviços bem isolada e telas montadas em código, o que
+reduziu bastante a quantidade de arquivos e os erros de <i>binding</i> em tempo de execução. A contrapartida é que a lógica
+de tela não pode ser testada sem a interface. A evolução natural é extrair ViewModels — a camada de serviços já está pronta
+para isso.</p>
+<p><b>Padrão de navegação:</b> <code>Shell</code> com <code>TabBar</code> montada <b>conforme o perfil</b> logado
+(Admin: Painel, Viagens, Financeiro, Frota, Perfil · Motorista: Início, Viagens, Perfil) e <b>navegação hierárquica</b>
+(<code>Navigation.PushAsync</code>) para detalhes e formulários. A tela inicial restaura a sessão salva e decide entre login e Shell.</p>
+<p><b>API:</b> ASP.NET Core <i>Minimal API</i> com endpoints agrupados por módulo, validação centralizada
+(<code>Support.cs</code>), EF Core com SQLite e regras críticas reforçadas no banco (valor &gt; 0, status × data de pagamento,
+km final ≥ km inicial, placa única, <code>clientRef</code> único).</p>
+
+<h3>2.2 Estratégia de persistência e sincronização (offline-first)</h3>
+<div class="grid2">
+  <div class="card"><h4>Leitura — cache local</h4>
+  <p>Todo <code>GET</code> bem-sucedido é salvo em <code>AppDataDirectory/cache</code>, separado por usuário. Sem rede, o app
+  mostra a última cópia e avisa: <i>"Sem conexão — exibindo dados salvos em 30/11 14:05"</i>. A sessão (token JWT no
+  <code>SecureStorage</code>) também fica salva, então o app abre mesmo sem internet.</p></div>
+  <div class="card"><h4>Escrita — fila Outbox</h4>
+  <p>Operações de campo tentam a API; sem rede vão para <code>outbox.json</code> (gravação atômica: arquivo temporário +
+  renomear), <b>na ordem em que foram feitas</b>. A tela aplica o efeito na hora (atualização otimista) e marca
+  "⏳ aguardando sincronização".</p></div>
+  <div class="card"><h4>Quando sincroniza</h4>
+  <p>Ao recuperar a conexão (<code>Connectivity.ConnectivityChanged</code>), ao voltar para o app, a cada 30 s se houver
+  pendências, ao "puxar para atualizar" e no botão <i>Sincronizar agora</i>. O envio é FIFO; erro de rede ou 5xx interrompe
+  e tenta depois.</p></div>
+  <div class="card"><h4>Duplicidade e conflitos</h4>
+  <p>Cada lançamento leva um <code>clientRef</code> (GUID gerado no celular, índice único no banco): reenvio devolve o mesmo
+  registro. Abrir/fechar viagem com o mesmo km é idempotente. O servidor é a fonte da verdade: se recusar (ex.: km menor
+  que o hodômetro), o item fica com o motivo na aba Perfil para o usuário descartar ou refazer.</p></div>
+</div>
+<p><b>Escolha do armazenamento local:</b> arquivos JSON em vez de SQLite no celular. Como o app só precisa guardar
+"últimas respostas" e uma fila curta, JSON eliminou dependências nativas e mapeamentos duplicados. Se o volume crescer
+(ex.: milhares de lançamentos editáveis offline), o caminho é <code>sqlite-net</code> com sincronização incremental por data de alteração.</p>
+
+<h3>2.3 Infraestrutura e custos reais</h3>
+<table>
+  <tr><th>Serviço</th><th>Tecnologia usada</th><th>Onde roda na prototipação</th><th>Tier</th><th>Custo real</th></tr>
+  <tr><td>Banco de dados</td><td>SQLite (arquivo <code>data/kino.db</code>) via EF Core</td><td>Computador da equipe, junto da API</td><td>Gratuito (open source)</td><td><b>R$ 0,00</b></td></tr>
+  <tr><td>API REST</td><td>ASP.NET Core 10 (Kestrel)</td><td>Computador da equipe; celulares acessam pela rede Wi-Fi (perfil <code>lan</code>)</td><td>Gratuito</td><td><b>R$ 0,00</b></td></tr>
+  <tr><td>Autenticação</td><td>JWT próprio (HS256) + BCrypt — sem provedor externo</td><td>Dentro da API</td><td>Gratuito</td><td><b>R$ 0,00</b></td></tr>
+  <tr><td>Armazenamento de comprovantes</td><td>Pasta <code>uploads/</code> no servidor</td><td>Computador da equipe</td><td>Gratuito</td><td><b>R$ 0,00</b></td></tr>
+  <tr><td>Repositório e versionamento</td><td>GitHub (repositório público)</td><td>Nuvem</td><td>Free</td><td><b>R$ 0,00</b></td></tr>
+  <tr><td>Distribuição do app</td><td>APK instalado direto no celular (sideload)</td><td>—</td><td>Sem loja</td><td><b>R$ 0,00</b></td></tr>
+  <tr><td>Ferramentas</td><td>.NET SDK, Visual Studio Community, Android SDK, OpenJDK 21</td><td>Máquinas da equipe</td><td>Gratuitas</td><td><b>R$ 0,00</b></td></tr>
+  <tr><td colspan="4"><b>Total gasto com infraestrutura na prototipação</b></td><td><b>R$ 0,00</b></td></tr>
+</table>
+<div class="info"><b>Caminho para produção (não contratado):</b> o repositório inclui um <code>Dockerfile</code> da API.
+Para hospedar, basta um provedor de containers com <b>volume persistente</b> em <code>/data</code> e a variável
+<code>Jwt__Secret</code>. Em planos gratuitos com disco efêmero o SQLite seria apagado a cada reinício — nesse cenário
+migraríamos para PostgreSQL gerenciado (o EF Core facilita: troca do provider e da connection string). Publicar na
+Google Play exige a taxa única de conta de desenvolvedor. <b>Preços e limites de provedores mudam com frequência e devem
+ser consultados na data da contratação</b>; por isso não os citamos como custo do projeto.</div>
+
+<!-- ===================================================== 3 -->
+<h2 class="quebra">3. Análise do cronograma (planejado × executado)</h2>
+<div class="nota"><span class="edit">✎ Ajustar datas e duração</span> conforme o cronograma registrado na Sprint 1. A coluna
+"Executado" foi montada a partir do histórico do código (protótipo em Node.js, migração para C#/.NET em outubro e
+módulos de campo e BI concluídos na sprint final).</div>
+<table>
+  <tr><th style="width:11%">Sprint</th><th style="width:30%">Planejado (Sprint 1)</th><th style="width:34%">Executado</th><th>Situação</th></tr>
+  <tr><td>Sprint 1 ✎</td><td>Levantamento de requisitos, escolha de stack, protótipo de telas, cronograma</td><td>Requisitos e cronograma entregues; protótipo da API em <b>Node.js</b> com 11 testes</td><td><span class="tag t-ok">No prazo</span></td></tr>
+  <tr><td>Sprint 2 ✎</td><td>Autenticação, perfis e cadastros base</td><td>Login JWT, RBAC, categorias e formas de pagamento</td><td><span class="tag t-ok">No prazo</span></td></tr>
+  <tr><td>Sprint 3 ✎</td><td>Caixa e dívidas</td><td>Lançamentos, baixa, saldo, projeção e financiamento transacional. <b>Decisão de migrar a API para C#/ASP.NET Core</b> para unificar a linguagem com o app MAUI</td><td><span class="tag t-par">Atrasou</span><br><small>retrabalho da migração</small></td></tr>
+  <tr><td>Sprint 4 ✎</td><td>Frota e viagens com hodômetro</td><td>Viagens com frete a receber na API; app só com login e telas "em construção" (out/2026)</td><td><span class="tag t-no">Atrasou</span></td></tr>
+  <tr><td>Sprint 5 ✎</td><td>Modo offline e sincronização</td><td>Movido para a sprint final junto com frota e hodômetro</td><td><span class="tag t-no">Replanejado</span></td></tr>
+  <tr><td>Sprint 6 ✎</td><td>Dashboards, testes, documentação e vídeo</td><td>Frota/manutenção, abrir/fechar viagem com km, despesas de viagem, fila offline, dashboard com custo/km e potes, 16 testes de integração, README, manual e este relatório</td><td><span class="tag t-par">Concluído com esforço concentrado</span></td></tr>
+</table>
+<h3>3.1 O que atrasou, o que adiantou e a renegociação de escopo</h3>
+<ul>
+  <li><b>Atrasou:</b> a migração da API de Node.js para C# consumiu praticamente uma sprint e empurrou o app para o fim do
+  semestre. O modo offline, estimado como "uma tela de sincronização", acabou exigindo fila persistente, idempotência
+  no servidor e mudanças no banco (<code>clientRef</code>).</li>
+  <li><b>Adiantou:</b> o núcleo financeiro (validações, transação do financiamento, projeção) ficou robusto cedo e foi
+  reaproveitado pelos módulos de frota e viagens (manutenção e despesas de viagem viram lançamentos de caixa).</li>
+  <li><b>Scope creep e renegociação:</b> surgiram pedidos novos — "potes" de divisão do lucro, alerta de revisão e
+  resultado por viagem. Entraram porque reutilizavam dados existentes. Em troca, <b>saíram do escopo</b>: login social/OAuth2,
+  cadastro de usuários pela interface, edição dos percentuais dos potes no app, notificações push e publicação na nuvem.</li>
+</ul>
+<h3>3.2 O que aprendemos sobre estimativas</h3>
+<ul>
+  <li>Estimar por <b>tela</b> esconde o trabalho invisível: o offline "cabia em uma tela", mas tocava API, banco e todas as telas de escrita.</li>
+  <li>Decisões de plataforma (trocar de linguagem no meio) devem entrar no cronograma como tarefas explícitas, com folga.</li>
+  <li>Integrar cedo: o app ficou "em construção" enquanto a API crescia. Uma fatia vertical por sprint (API + tela + teste) teria revelado os riscos antes.</li>
+  <li>Reservar ~20% de cada sprint para ambiente/ferramentas — o build Android sozinho consumiu horas (seção 4).</li>
+</ul>
+
+<!-- ===================================================== 4 -->
+<h2 class="quebra">4. Dificuldades e lições aprendidas</h2>
+<table>
+  <tr><th style="width:20%">Desafio</th><th style="width:42%">O que aconteceu</th><th>Como superamos / lição</th></tr>
+  <tr><td><b>Persistência offline</b></td><td>Reenvio após queda de rede podia duplicar despesas; a ordem importava ("encerrar" antes de "iniciar" falhava); o app podia fechar no meio da gravação da fila.</td><td>Padrão Outbox com FIFO, <code>clientRef</code> único no banco, endpoints idempotentes e gravação atômica. <b>Lição:</b> offline é um requisito de <i>back-end</i> também, não só de interface.</td></tr>
+  <tr><td><b>Integridade do hodômetro</b></td><td>Erros de digitação (km a menos ou um zero a mais) estragariam o custo/km.</td><td>Validação no servidor: km inicial ≥ hodômetro do veículo, km final ≥ inicial, distância ≤ 10.000 km e <i>CHECK</i> no banco; confirmação dos km rodados antes de fechar.</td></tr>
+  <tr><td><b>Gráficos interativos</b></td><td>Bibliotecas de gráficos para MAUI eram pagas, pesadas ou incompatíveis com o .NET 10.</td><td>Gráfico próprio com <code>Microsoft.Maui.Graphics</code> (<code>IDrawable</code>) e toque para ver os valores do mês. <b>Lição:</b> avaliar dependências cedo; às vezes 100 linhas próprias custam menos que uma biblioteca.</td></tr>
+  <tr><td><b>OAuth2</b></td><td>O login social exigiria cadastro do app em provedores, URLs de retorno e servidor público com HTTPS — inviável com a API local.</td><td>JWT próprio + BCrypt, RBAC no servidor e testes. Fica como evolução quando houver hospedagem.</td></tr>
+  <tr><td><b>Concorrência no banco</b></td><td>Financiamento com várias parcelas não podia ficar "pela metade".</td><td>Transação explícita com rollback (testada por simulação de falha) e regras como <i>constraints</i> no SQLite.</td></tr>
+  <tr><td><b>Ambiente Android</b></td><td>O build exigia JDK 21 (o Android Studio novo traz o 25); caminhos longos do Windows quebravam o build; o <i>trimming</i> do Release pedia um pacote inexistente no NuGet; o emulador não roda em máquinas sem Hyper-V/virtualização.</td><td>Documentamos o JDK 21 e os parâmetros no README, clonar em pasta curta, Release sem trimming no <code>.csproj</code> e testes no celular físico via APK. <b>Lição:</b> registrar o "como compilar" desde o primeiro dia.</td></tr>
+  <tr><td><b>Gestão do tempo</b></td><td>Concentração de trabalho no fim do semestre. ✎ (complementar com a experiência da equipe)</td><td>Quadro de tarefas por sprint, testes automatizados como "rede de segurança" e divisão por módulo. ✎</td></tr>
+</table>
+<div class="ok"><b>Lições para o mercado de trabalho:</b> (1) regras de negócio e segurança pertencem ao servidor — a interface só
+esconde o que o backend já bloqueia; (2) testes de integração permitem refatorar sem medo; (3) documentação de build e
+deploy faz parte do produto; (4) escopo é negociação: cortar cedo e de forma explícita é melhor do que entregar tudo pela metade.</div>
+
+<!-- ===================================================== 5 -->
+<h2 class="quebra">5. Detalhamento das funcionalidades</h2>
+<p>As capturas de tela estão no <b>Manual do Usuário</b>; aqui descrevemos o funcionamento e as regras de cada módulo.</p>
+
+<h3>5.1 Autenticação e controle de acesso (RBAC)</h3>
+<ul>
+  <li>Login com e-mail e senha → token JWT válido por 8 h, guardado no <code>SecureStorage</code>; a sessão é restaurada ao abrir o app (inclusive offline). Token expirado (401) leva de volta ao login.</li>
+  <li>Senhas com hash BCrypt; mensagem única para e-mail inexistente ou senha errada (não revela quais e-mails existem).</li>
+  <li><b>Admin:</b> acesso total. <b>Motorista:</b> só as viagens atribuídas a ele, <b>sem</b> valor do frete, cliente, telefone ou pagamento; recebe 403 em financeiro, frota e dashboard — verificado nos testes automatizados.</li>
+  <li>Endereço do servidor configurável na tela de login, com botão "Testar conexão".</li>
+</ul>
+
+<h3>5.2 Caixa e dívidas</h3>
+<ul>
+  <li>Lançamento de entrada/saída com categoria (validada contra o tipo), forma de pagamento, data, status e veículo opcional (alimenta o custo/km).</li>
+  <li>Lista com filtros (a pagar/receber, pagos, entradas/saídas) e destaque de vencidos; toque em um pendente para dar baixa.</li>
+  <li>Saldo atual = Σ entradas pagas − Σ saídas pagas; projeção mês a mês com as pendências.</li>
+  <li>Dívidas: N parcelas geradas automaticamente (dia 31 → último dia do mês), progresso de pagamento e comparação com o valor de quitação antecipada.</li>
+</ul>
+
+<h3>5.3 Frota e manutenção</h3>
+<ul>
+  <li>Cadastro de veículos com placa (padrão antigo ou Mercosul), modelo, tipo, ano, hodômetro e intervalo de revisão; exclusão vira desativação quando há histórico.</li>
+  <li>Manutenção preventiva ou corretiva: gera a saída na categoria "Manutenção" na mesma transação e atualiza o hodômetro.</li>
+  <li>Próxima revisão = km da última preventiva + intervalo, com selos "Em dia", "Revisão em breve" (a 2.000 km) e "Revisão vencida".</li>
+  <li>Custo total pago e custo por km de cada veículo.</li>
+</ul>
+
+<h3>5.4 Viagens e hodômetro</h3>
+<ul>
+  <li>O gestor cria a viagem escolhendo veículo e motorista; com valor de frete, gera automaticamente a entrada "a receber" com vencimento na previsão de chegada.</li>
+  <li><b>Abrir viagem:</b> o motorista informa o km do hodômetro (não pode ser menor que o registrado no veículo).</li>
+  <li><b>Fechar viagem:</b> informa o km final (≥ inicial); o app confirma os km rodados; o servidor atualiza o hodômetro do veículo.</li>
+  <li>Despesas da viagem (combustível, pedágio, alimentação/estadia…) já entram como pagas no caixa, ligadas à viagem e ao veículo.</li>
+  <li>Para o gestor, o detalhe mostra o resultado da viagem (frete − despesas) e o resultado por km; ele também registra o recebimento do frete.</li>
+  <li>Tudo isso funciona sem internet (fila offline).</li>
+</ul>
+
+<h3>5.5 Potes, estatísticas e dashboards de BI</h3>
+<p>Painel do gestor, por período (mês atual, 3 ou 6 meses), em <b>regime de caixa</b>. Exemplo com os dados de demonstração (jun–nov/2026):</p>
+<div class="kpis">
+  <div class="kpi"><span>Receitas</span><b>R$ 110.000,00</b></div>
+  <div class="kpi"><span>Despesas</span><b>R$ 86.615,73</b></div>
+  <div class="kpi"><span>Lucro (margem 21,3%)</span><b>R$ 23.384,27</b></div>
+  <div class="kpi"><span>Km rodados (23 viagens)</span><b>16.021 km</b></div>
+  <div class="kpi"><span>Custo por km</span><b>R$ 5,41</b></div>
+  <div class="kpi"><span>Receita por km</span><b>R$ 6,87</b></div>
+  <div class="kpi"><span>Lucro por km</span><b>R$ 1,46</b></div>
+  <div class="kpi"><span>Maior despesa</span><b>Combustível 44%</b></div>
+</div>
+<ul>
+  <li><b>Gráfico mensal interativo:</b> barras de receitas (verde) e despesas (vermelho) e linha de lucro (azul); tocar em um mês mostra os valores.</li>
+  <li><b>Custo por km</b> = despesas pagas ÷ km rodados em viagens concluídas; também receita/km e lucro/km — os indicadores que dizem se o frete cobrado cobre a operação.</li>
+  <li><b>Para onde vai o dinheiro:</b> despesas por categoria com barras proporcionais.</li>
+  <li><b>Desempenho por veículo:</b> km, receitas, despesas, lucro e custo/km de cada caminhão (no exemplo, o Scania tem o maior custo/km por carregar o financiamento).</li>
+  <li><b>Potes:</b> o lucro positivo do período é dividido pelos percentuais configurados, mostrando quanto reservar para cada finalidade.</li>
+  <li><b>Caixa:</b> saldo atual, a receber, a pagar e viagens em andamento.</li>
+</ul>
+
+<!-- ===================================================== 6 -->
+<h2>6. Qualidade, testes e entregáveis</h2>
+<table>
+  <tr><th>Teste automatizado (xUnit + WebApplicationFactory, banco temporário)</th><th>Resultado</th></tr>
+  <tr><td>Login com senha errada → 401 · rota protegida sem token → 401</td><td>Aprovado</td></tr>
+  <tr><td>Motorista recebe 403 em /dashboard, /balance, /transactions, /veiculos, /debts (5 casos)</td><td>Aprovado</td></tr>
+  <tr><td>Motorista não recebe valor nem cliente das viagens</td><td>Aprovado</td></tr>
+  <tr><td>Abrir/fechar viagem: km abaixo do hodômetro recusado, encerrar sem iniciar recusado, km final &lt; inicial recusado, idempotência, hodômetro atualizado</td><td>Aprovado</td></tr>
+  <tr><td>Despesa reenviada com o mesmo <code>clientRef</code> não duplica · valor negativo → 400</td><td>Aprovado</td></tr>
+  <tr><td>Dashboard: lucro = receitas − despesas; custo/km = despesas ÷ km; série de 6 meses</td><td>Aprovado</td></tr>
+  <tr><td>Potes somando mais de 100% → 400 · manutenção gera saída e atualiza hodômetro</td><td>Aprovado</td></tr>
+  <tr><td>Financiamento com falha simulada → rollback total · lançamento "Pago" sem data → 400</td><td>Aprovado</td></tr>
+</table>
+<p><b>Total: 16 testes, 16 aprovados</b> (<code>dotnet test Kino.Tests</code>). O app Android compila sem erros nem avisos em Debug e Release; o APK de release (<code>com.kino.gestao-Signed.apk</code>) é instalável em Android 5.0 ou superior.</p>
+
+<table>
+  <tr><th>Entregável</th><th>Local</th></tr>
+  <tr><td>Repositório público com README (descrição, build, deploy do APK)</td><td>https://github.com/danielstabile123/Kino</td></tr>
+  <tr><td>Relatório executivo (este documento)</td><td><code>docs/Relatorio-Executivo.pdf</code></td></tr>
+  <tr><td>Manual do usuário ilustrado</td><td><code>docs/Manual-do-Usuario.pdf</code></td></tr>
+  <tr><td>Vídeo tutorial (3–5 min)</td><td>✎ link · roteiro em <code>docs/Roteiro-Video.md</code></td></tr>
+  <tr><td>APK de instalação</td><td>Releases do repositório (https://github.com/danielstabile123/Kino/releases) · gerado em <code>Kino.app/bin/Release/net10.0-android/</code></td></tr>
+</table>
+
+<h3>Próximos passos</h3>
+<ul>
+  <li>Hospedar a API com PostgreSQL e HTTPS; OAuth2 (Google) e recuperação de senha.</li>
+  <li>Extrair ViewModels (MVVM) e testar a lógica de tela; edição de potes e usuários no app.</li>
+  <li>Foto do comprovante direto da câmera na despesa de viagem; notificações de revisão e vencimentos.</li>
+</ul>
+
+<div class="rodape">Kino — Gestão Financeira e Logística · Relatório Executivo · 30/11/2026 · Dados financeiros dos exemplos são fictícios (dados de demonstração do sistema).</div>
+</body>
+</html>
