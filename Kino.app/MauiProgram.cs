@@ -6,6 +6,7 @@ namespace Kino.app
     {
         public static MauiApp CreateMauiApp()
         {
+            Services.CrashLog.Registrar();
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()

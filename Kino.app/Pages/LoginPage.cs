@@ -24,12 +24,55 @@ public class InicioPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        if (await ApiClient.Instance.RestaurarSessaoAsync())
+        // Se o app fechou por erro na última vez, mostra o detalhe em vez de tentar de novo às cegas
+        if (CrashLog.Ler() is { } erro) { MostrarErro(erro); return; }
+        try
         {
-            await SyncService.Instance.IniciarAsync();
-            App.IrPara(new AppShell(ApiClient.Instance.Usuario!.Perfil));
+            if (await ApiClient.Instance.RestaurarSessaoAsync())
+            {
+                await SyncService.Instance.IniciarAsync();
+                App.IrPara(new AppShell(ApiClient.Instance.Usuario!.Perfil));
+            }
+            else App.IrPara(new LoginPage());
         }
-        else App.IrPara(new LoginPage());
+        catch (Exception ex)
+        {
+            CrashLog.Salvar(ex);
+            MostrarErro(CrashLog.Ler() ?? ex.ToString());
+        }
+    }
+
+    private void MostrarErro(string erro)
+    {
+        BackgroundColor = Colors.White;
+        var copiar = Ui.Botao("Copiar detalhes do erro", async () =>
+        {
+            await Clipboard.Default.SetTextAsync(erro);
+            await DisplayAlertAsync("Copiado", "Cole o texto e envie para a equipe de suporte.", "OK");
+        });
+        var continuar = Ui.Botao("Continuar mesmo assim", () =>
+        {
+            CrashLog.Limpar();
+            ApiClient.Instance.Logout();
+            App.IrPara(new LoginPage());
+            return Task.CompletedTask;
+        }, contorno: true);
+        Content = new ScrollView
+        {
+            Content = new VerticalStackLayout
+            {
+                Padding = new Thickness(20, 50, 20, 20),
+                Spacing = 12,
+                Children =
+                {
+                    Ui.Titulo("O Kino encontrou um erro"),
+                    Ui.Discreto("O app fechou inesperadamente na última vez. Os detalhes abaixo ajudam a corrigir o problema."),
+                    copiar,
+                    continuar,
+                    new Label { Text = erro, FontSize = 11, FontFamily = "monospace", TextColor = Colors.Black },
+                },
+            },
+        };
     }
 }
 

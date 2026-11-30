@@ -7,7 +7,8 @@ public partial class App : Application
 {
     public App()
     {
-        InitializeComponent();
+        try { InitializeComponent(); }
+        catch (Exception ex) { CrashLog.Salvar(ex); } // estilos não carregados não impedem o app de abrir
         UserAppTheme = AppTheme.Light;
         // 401 (token expirado): volta para o login
         ApiClient.Instance.SessaoExpirada += () =>
@@ -25,7 +26,8 @@ public partial class App : Application
     protected override async void OnResume()
     {
         base.OnResume();
-        await SyncService.Instance.SincronizarAsync();
+        try { if (ApiClient.Instance.Usuario is not null) await SyncService.Instance.SincronizarAsync(); }
+        catch (Exception ex) { CrashLog.Salvar(ex); }
     }
 
     /// <summary>Troca a página raiz conforme a sessão.</summary>
