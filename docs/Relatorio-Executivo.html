@@ -18,14 +18,12 @@
     <b>Equipe:</b> Daniel Stabile · Gustavo Miranda · Carlos Miller · Gabriel Braga<br>
     <b>Professor:</b> Pedro Palmuti<br>
     <b>Repositório:</b> https://github.com/danielstabile123/Kino<br>
-    <b>Vídeo tutorial:</b> ✎ link do YouTube/Drive/Loom<br>
+    <b>Vídeo tutorial:</b> <a href="https://drive.google.com/file/d/1zjsfvNUhtgEKR0OwhD-I38d71JkAFz3M/view?usp=sharing">https://drive.google.com/file/d/1zjsfvNUhtgEKR0OwhD-I38d71JkAFz3M/view?usp=sharing</a><br>
     <b>Data de entrega:</b> 30/11/2026 · versão do app 1.0.0
   </div>
 </section>
 
-<div class="nota"><b>Como revisar este documento:</b> os trechos marcados com <span class="edit">✎</span> dependem de informações
-que só a equipe tem (datas reais das sprints, links). Todo o restante descreve o código entregue no repositório
-e foi verificado: build do app Android, APK de release e 16 testes automatizados da API aprovados.</div>
+<div class="nota"><b>VerificaÃ§Ã£o:</b> o conteÃºdo descreve o cÃ³digo entregue no repositÃ³rio e foi verificado: build do app Android, APK instalado em celular fÃ­sico e 16 testes automatizados da API aprovados.</div>
 
 <h2>Sumário</h2>
 <div class="sumario">
@@ -175,17 +173,17 @@ ser consultados na data da contratação</b>; por isso não os citamos como cust
 
 <!-- ===================================================== 3 -->
 <h2 class="quebra">3. Análise do cronograma (planejado × executado)</h2>
-<div class="nota"><span class="edit">✎ Ajustar datas e duração</span> conforme o cronograma registrado na Sprint 1. A coluna
+<div class="nota">O planejado segue o cronograma definido na Sprint 1. A coluna
 "Executado" foi montada a partir do histórico do código (protótipo em Node.js, migração para C#/.NET em outubro e
 módulos de campo e BI concluídos na sprint final).</div>
 <table>
   <tr><th style="width:11%">Sprint</th><th style="width:30%">Planejado (Sprint 1)</th><th style="width:34%">Executado</th><th>Situação</th></tr>
-  <tr><td>Sprint 1 ✎</td><td>Levantamento de requisitos, escolha de stack, protótipo de telas, cronograma</td><td>Requisitos e cronograma entregues; protótipo da API em <b>Node.js</b> com 11 testes</td><td><span class="tag t-ok">No prazo</span></td></tr>
-  <tr><td>Sprint 2 ✎</td><td>Autenticação, perfis e cadastros base</td><td>Login JWT, RBAC, categorias e formas de pagamento</td><td><span class="tag t-ok">No prazo</span></td></tr>
-  <tr><td>Sprint 3 ✎</td><td>Caixa e dívidas</td><td>Lançamentos, baixa, saldo, projeção e financiamento transacional. <b>Decisão de migrar a API para C#/ASP.NET Core</b> para unificar a linguagem com o app MAUI</td><td><span class="tag t-par">Atrasou</span><br><small>retrabalho da migração</small></td></tr>
-  <tr><td>Sprint 4 ✎</td><td>Frota e viagens com hodômetro</td><td>Viagens com frete a receber na API; app só com login e telas "em construção" (out/2026)</td><td><span class="tag t-no">Atrasou</span></td></tr>
-  <tr><td>Sprint 5 ✎</td><td>Modo offline e sincronização</td><td>Movido para a sprint final junto com frota e hodômetro</td><td><span class="tag t-no">Replanejado</span></td></tr>
-  <tr><td>Sprint 6 ✎</td><td>Dashboards, testes, documentação e vídeo</td><td>Frota/manutenção, abrir/fechar viagem com km, despesas de viagem, fila offline, dashboard com custo/km e potes, 16 testes de integração, README, manual e este relatório</td><td><span class="tag t-par">Concluído com esforço concentrado</span></td></tr>
+  <tr><td>Sprint 1</td><td>Levantamento de requisitos, escolha de stack, protótipo de telas, cronograma</td><td>Requisitos e cronograma entregues; protótipo da API em <b>Node.js</b> com 11 testes</td><td><span class="tag t-ok">No prazo</span></td></tr>
+  <tr><td>Sprint 2</td><td>Autenticação, perfis e cadastros base</td><td>Login JWT, RBAC, categorias e formas de pagamento</td><td><span class="tag t-ok">No prazo</span></td></tr>
+  <tr><td>Sprint 3</td><td>Caixa e dívidas</td><td>Lançamentos, baixa, saldo, projeção e financiamento transacional. <b>Decisão de migrar a API para C#/ASP.NET Core</b> para unificar a linguagem com o app MAUI</td><td><span class="tag t-par">Atrasou</span><br><small>retrabalho da migração</small></td></tr>
+  <tr><td>Sprint 4</td><td>Frota e viagens com hodômetro</td><td>Viagens com frete a receber na API; app só com login e telas "em construção" (out/2026)</td><td><span class="tag t-no">Atrasou</span></td></tr>
+  <tr><td>Sprint 5</td><td>Modo offline e sincronização</td><td>Movido para a sprint final junto com frota e hodômetro</td><td><span class="tag t-no">Replanejado</span></td></tr>
+  <tr><td>Sprint 6</td><td>Dashboards, testes, documentação e vídeo</td><td>Frota/manutenção, abrir/fechar viagem com km, despesas de viagem, fila offline, dashboard com custo/km e potes, 16 testes de integração, README, manual e este relatório</td><td><span class="tag t-par">Concluído com esforço concentrado</span></td></tr>
 </table>
 <h3>3.1 O que atrasou, o que adiantou e a renegociação de escopo</h3>
 <ul>
@@ -216,7 +214,7 @@ módulos de campo e BI concluídos na sprint final).</div>
   <tr><td><b>OAuth2</b></td><td>O login social exigiria cadastro do app em provedores, URLs de retorno e servidor público com HTTPS — inviável com a API local.</td><td>JWT próprio + BCrypt, RBAC no servidor e testes. Fica como evolução quando houver hospedagem.</td></tr>
   <tr><td><b>Concorrência no banco</b></td><td>Financiamento com várias parcelas não podia ficar "pela metade".</td><td>Transação explícita com rollback (testada por simulação de falha) e regras como <i>constraints</i> no SQLite.</td></tr>
   <tr><td><b>Ambiente Android</b></td><td>O build exigia JDK 21 (o Android Studio novo traz o 25); caminhos longos do Windows quebravam o build; o <i>trimming</i> do Release pedia um pacote inexistente no NuGet; o emulador não roda em máquinas sem Hyper-V/virtualização.</td><td>Documentamos o JDK 21 e os parâmetros no README, clonar em pasta curta, Release sem trimming no <code>.csproj</code> e testes no celular físico via APK. <b>Lição:</b> registrar o "como compilar" desde o primeiro dia.</td></tr>
-  <tr><td><b>Gestão do tempo</b></td><td>Concentração de trabalho no fim do semestre. ✎ (complementar com a experiência da equipe)</td><td>Quadro de tarefas por sprint, testes automatizados como "rede de segurança" e divisão por módulo. ✎</td></tr>
+  <tr><td><b>Gestão do tempo</b></td><td>Concentração de trabalho no fim do semestre. Com a migração de stack na Sprint 3, frota, offline e dashboards acumularam na sprint final.</td><td>Quadro de tarefas por sprint, testes automatizados como "rede de segurança" e divisão por módulo entre os integrantes. <b>Lição:</b> fechar cada módulo de ponta a ponta (API, app e teste) antes de abrir o próximo.</td></tr>
 </table>
 <div class="ok"><b>Lições para o mercado de trabalho:</b> (1) regras de negócio e segurança pertencem ao servidor — a interface só
 esconde o que o backend já bloqueia; (2) testes de integração permitem refatorar sem medo; (3) documentação de build e
@@ -301,7 +299,7 @@ deploy faz parte do produto; (4) escopo é negociação: cortar cedo e de forma 
   <tr><td>Repositório público com README (descrição, build, deploy do APK)</td><td>https://github.com/danielstabile123/Kino</td></tr>
   <tr><td>Relatório executivo (este documento)</td><td><code>docs/Relatorio-Executivo.pdf</code></td></tr>
   <tr><td>Manual do usuário ilustrado</td><td><code>docs/Manual-do-Usuario.pdf</code></td></tr>
-  <tr><td>Vídeo tutorial (3–5 min)</td><td>✎ link · roteiro em <code>docs/Roteiro-Video.md</code></td></tr>
+  <tr><td>Vídeo tutorial (3–5 min)</td><td><a href="https://drive.google.com/file/d/1zjsfvNUhtgEKR0OwhD-I38d71JkAFz3M/view?usp=sharing">Google Drive</a> · roteiro em <code>docs/Roteiro-Video.md</code></td></tr>
   <tr><td>APK de instalação</td><td>Releases do repositório (https://github.com/danielstabile123/Kino/releases) · gerado em <code>Kino.app/bin/Release/net10.0-android/</code></td></tr>
 </table>
 
